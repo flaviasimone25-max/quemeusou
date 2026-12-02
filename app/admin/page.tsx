@@ -18,6 +18,7 @@ type Row = {
   percents: Scores;
   paid: boolean;
   email: string;
+  source: "entrada" | "completo";
 };
 
 function fold(value: string) {
@@ -202,7 +203,8 @@ export default function AdminPage() {
                   </p>
                   <p className="mt-1 text-xs text-white/40">
                     {new Date(row.createdAt).toLocaleString("pt-BR")}
-                    {row.paid ? " · PDF enviado" : " · ainda não pagou"}
+                    {row.source === "completo" ? " · teste completo" : " · teste de entrada"}
+                    {row.paid ? " · PDF enviado" : row.source === "completo" ? "" : " · ainda não pagou"}
                     {row.email ? ` · ${row.email}` : ""}
                   </p>
                   <p className="mt-2 text-xs text-[var(--muted)]">
@@ -220,6 +222,12 @@ export default function AdminPage() {
                 </span>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={`/admin/resultado/${row.id}`}
+                  className="rounded-full border border-[var(--gold)] px-4 py-2 text-xs font-semibold text-[var(--gold)]"
+                >
+                  Ver resposta
+                </a>
                 <a
                   href={`/api/admin/results/${row.id}/pdf`}
                   className="rounded-full bg-[var(--gold)] px-4 py-2 text-xs font-semibold text-[#1a1408]"

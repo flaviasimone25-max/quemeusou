@@ -24,6 +24,7 @@ export async function GET(request: Request) {
       percents: item.percents,
       paid: Boolean(item.deliveredAt),
       email: item.customerEmail ?? "",
+      source: item.source === "completo" ? "completo" : "entrada",
     })),
   });
 }

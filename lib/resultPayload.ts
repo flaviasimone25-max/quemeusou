@@ -29,6 +29,7 @@ export function parseResultBody(body: unknown): SavedResult | null {
     percents: data.percents,
     primary: data.primary,
     secondary: data.secondary,
+    source: data.source === "completo" ? "completo" : "entrada",
   };
 }
 

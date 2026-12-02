@@ -10,6 +10,7 @@ export type SavedResult = {
   percents: Scores;
   primary: Quadrant;
   secondary: Quadrant;
+  source?: "entrada" | "completo";
   deliveredAt?: string;
   orderId?: string;
   customerEmail?: string;

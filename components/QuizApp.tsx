@@ -444,6 +444,7 @@ function Result({
           percents: result.percents,
           primary: result.primary.id,
           secondary: result.secondary.id,
+          source: unlocked ? "completo" : "entrada",
         }),
       })
         .then(async (response) => {
@@ -461,7 +462,6 @@ function Result({
   }
 
   useEffect(() => {
-    if (unlocked) return;
     persistResult().catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [unlocked]);
